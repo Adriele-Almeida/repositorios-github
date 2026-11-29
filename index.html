@@ -1,602 +1,229 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Painel GitHub • Repositórios</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.1"></script>
-
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Plus Jakarta Sans', 'sans-serif'],
-                    },
-                    colors: {
-                        brand: {
-                            50: '#f5f3ff',
-                            100: '#ede9fe',
-                            200: '#ddd6fe',
-                            300: '#c4b5fd',
-                            400: '#a78bfa',
-                            500: '#8b5cf6',
-                            600: '#7c3aed',
-                            700: '#6d28d9',
-                            800: '#5b21b6',
-                            900: '#4c1d95',
-                            950: '#1e1b4b',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: #0b0f19;
-        }
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #111827;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #374151;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #4b5563;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0b">
+<title>Repositórios e apps publicados | Adriele Almeida</title>
+<meta name="description" content="Catálogo sempre atualizado dos repositórios do GitHub e dos apps do Vercel, com links para abrir e copiar.">
+<link rel="canonical" href="https://descodificado.com.br/repositorios-github/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Adriele Almeida">
+<meta property="og:title" content="Repositórios e apps publicados | Adriele Almeida">
+<meta property="og:description" content="Catálogo sempre atualizado dos repositórios do GitHub e dos apps do Vercel, com links para abrir e copiar.">
+<meta property="og:url" content="https://descodificado.com.br/repositorios-github/">
+<meta property="og:image" content="https://adriele-almeida.github.io/repositorios-github/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Repositórios e apps publicados | Adriele Almeida">
+<meta name="twitter:description" content="Catálogo sempre atualizado dos repositórios do GitHub e dos apps do Vercel, com links para abrir e copiar.">
+<meta name="twitter:image" content="https://adriele-almeida.github.io/repositorios-github/og.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Repositórios">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png">
+<style>
+:root{color-scheme:dark;--bg:#0b0b0b;--panel:#141414;--panel2:#191919;--line:#242424;--text:#ececea;--muted:#8d8f8a;--lime:#C2E300}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+body{margin:0;background:radial-gradient(900px 420px at 100% -10%,#1d2300 0,transparent 60%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 18px 80px}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ic{color:var(--lime)}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+h1{margin:0;font-size:clamp(26px,5vw,40px);letter-spacing:-.035em;font-weight:650;line-height:1.1}
+.sub{color:var(--muted);font-size:13px;margin-top:8px;display:flex;gap:14px;flex-wrap:wrap}
+.sub b{color:var(--text);font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--text);font:inherit;font-size:14px;font-weight:550;cursor:pointer}
+.btn:active{background:var(--panel2)}
+.btn[disabled]{opacity:.6}
+.spin svg{animation:r 1s linear infinite}
+@keyframes r{to{transform:rotate(360deg)}}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.bar select{flex:0 0 auto}
+.search{flex:1 1 260px;position:relative}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--lime)}
+input[type=search],select{width:100%;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--text);font:inherit;font-size:16px;padding:0 14px;outline:none;-webkit-appearance:none;appearance:none}
+input[type=search]{padding-left:42px}
+input:focus,select:focus,.btn:focus-visible,.chip:focus-visible,a:focus-visible,.icon:focus-visible{border-color:var(--lime)}
+select{width:auto;padding-right:34px;background-image:linear-gradient(45deg,transparent 50%,#8d8f8a 50%),linear-gradient(135deg,#8d8f8a 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 14px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font:inherit;font-size:13px;font-weight:550;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.chip small{font-size:11px;opacity:.75}
+.chip.on{color:var(--text);background:var(--panel2);border-color:#3a3a3a}
+.chip.on small{color:var(--lime);opacity:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.name{margin:0;font-size:16px;font-weight:620;letter-spacing:-.01em;overflow-wrap:anywhere}
+.when{color:var(--muted);font-size:12px;margin-top:3px}
+.icon{width:44px;height:44px;margin:-8px -8px 0 0;display:grid;place-items:center;border:0;background:none;color:var(--muted);cursor:pointer;border-radius:12px;flex:none}
+.icon.fav{color:var(--lime)}
+.icon.fav svg{fill:var(--lime)}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:11px;font-weight:550;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 9px;display:inline-flex;gap:5px;align-items:center}
+.tag svg{width:12px;height:12px;color:var(--lime)}
+.links{display:grid;gap:6px;margin-top:auto}
+.lk{display:flex;gap:6px;min-width:0}
+.lk a{flex:1;min-width:0;display:flex;align-items:center;gap:9px;min-height:44px;padding:0 12px;border-radius:11px;background:var(--panel2);color:var(--text);text-decoration:none;font-size:13px}
+.lk a span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lk a .ic{flex:none;display:grid;place-items:center;overflow:visible}
+.lk a i{font-style:normal;color:var(--muted);font-size:11px;flex:none;width:62px}
+.lk a:active{background:#222}
+.lk button{width:44px;min-height:44px;border-radius:11px;border:0;background:var(--panel2);color:var(--lime);cursor:pointer;display:grid;place-items:center}
+.lk button:active{background:#222}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:60px 10px;font-size:14px}
+.more{display:flex;justify-content:center;margin-top:18px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:#1d1d1d;border:1px solid #333;color:var(--text);padding:11px 16px;border-radius:12px;font-size:13px;opacity:0;pointer-events:none;transition:.2s;z-index:9}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:560px){.bar select{flex:1 1 40%;min-width:0;width:100%}.bar .search{flex-basis:100%}.grid{grid-template-columns:1fr}.wrap{padding:20px 14px 70px}.btn.sync{width:100%;justify-content:center}header{align-items:stretch}}
+</style>
 </head>
-<body class="text-gray-100 min-h-screen flex flex-col selection:bg-brand-500 selection:text-white">
-
-    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-gray-900 border border-brand-500 text-white px-5 py-3 rounded-xl shadow-2xl flex items-center gap-3">
-        <i class="fa-solid fa-circle-check text-emerald-400 text-lg"></i>
-        <span id="toast-message" class="text-sm font-medium">Link copiado com sucesso!</span>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Repositórios e apps</h1>
+      <div class="sub"><span><b id="n-total">–</b> itens</span><span id="sync-info">Carregando…</span></div>
     </div>
-
-    <header class="border-b border-gray-800/80 bg-gray-950/70 backdrop-blur-md sticky top-0 z-40">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-[104px] py-5 flex items-center justify-between gap-5">
-            <div class="min-w-0">
-                <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">
-                    Painel GitHub <span class="text-brand-400">• Repositórios</span>
-                </h1>
-                <p class="text-sm text-gray-400 mt-1">Adriele Almeida • Estrategista Digital</p>
-            </div>
-
-            <div class="flex items-stretch gap-2.5 shrink-0">
-                <div class="min-w-[82px] px-3.5 py-2.5 rounded-xl border border-gray-800 bg-gray-900/65 flex flex-col items-center justify-center">
-                    <span class="text-[28px] sm:text-3xl font-extrabold text-white block leading-none" id="stat-total-projects">0</span>
-                    <span class="mt-1 text-[10px] font-semibold text-gray-500 uppercase tracking-[0.14em]">Projetos</span>
-                </div>
-                <a href="https://github.com/Adriele-Almeida" target="_blank" rel="noopener noreferrer" title="Acessar GitHub" aria-label="Acessar GitHub" class="w-12 sm:w-auto sm:px-4 inline-flex items-center justify-center gap-2 text-sm font-semibold text-gray-300 hover:text-white bg-gray-900/80 hover:bg-gray-800 border border-gray-800 rounded-xl transition duration-200">
-                    <i class="fa-brands fa-github text-xl"></i>
-                    <span class="hidden sm:inline">Acessar</span>
-                </a>
-            </div>
-        </div>
-    </header>
-
-    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div class="bg-gray-950/40 border border-gray-800/60 p-4 sm:p-5 rounded-2xl mb-6">
-            <div class="relative w-full">
-                <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                    <i class="fa-solid fa-magnifying-glass text-gray-500 text-base"></i>
-                </div>
-                <input
-                    type="text"
-                    id="search-input"
-                    placeholder="Buscar por nome do projeto ou repositório..."
-                    class="w-full h-[54px] pl-11 pr-11 bg-gray-900/80 border border-gray-800 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 rounded-xl text-sm sm:text-[15px] text-gray-200 placeholder-gray-500 outline-none transition duration-200"
-                >
-                <button id="clear-search" class="absolute inset-y-0 right-0 w-11 flex items-center justify-center text-gray-500 hover:text-gray-300 hidden" aria-label="Limpar busca">
-                    <i class="fa-solid fa-circle-xmark"></i>
-                </button>
-            </div>
-
-            <div class="mt-4 flex items-center justify-between gap-3">
-                <div class="flex-1 inline-flex rounded-xl bg-gray-900 p-1 border border-gray-800/80 min-w-0">
-                    <button id="filter-all" class="flex-1 h-11 px-4 rounded-lg text-sm font-semibold bg-brand-600 text-white transition duration-200">
-                        Todos
-                    </button>
-                    <button id="filter-favorites" class="flex-1 h-11 px-4 rounded-lg text-sm font-semibold text-gray-400 hover:text-white transition duration-200 flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-star text-amber-400 text-xs"></i>
-                        <span>Favoritos</span>
-                    </button>
-                </div>
-
-                <button id="sort-toggle" class="shrink-0 h-[52px] w-[52px] rounded-xl bg-gray-900 border border-gray-800/80 text-gray-400 hover:text-white hover:bg-gray-800 transition flex items-center justify-center" title="Ordenar alfabeticamente" aria-label="Alternar ordenação">
-                    <span class="text-[13px] font-extrabold tracking-tight">A↑</span>
-                </button>
-
-                <div class="shrink-0 inline-flex rounded-xl bg-gray-900 p-1 border border-gray-800/80">
-                    <button id="view-grid" class="h-11 w-11 rounded-lg bg-gray-800 text-brand-400 transition flex items-center justify-center" title="Visualização em Grade" aria-label="Visualização em Grade">
-                        <i class="fa-solid fa-table-cells-large text-base"></i>
-                    </button>
-                    <button id="view-list" class="h-11 w-11 rounded-lg text-gray-400 hover:text-white transition flex items-center justify-center" title="Visualização em Lista" aria-label="Visualização em Lista">
-                        <i class="fa-solid fa-list text-base"></i>
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 transition-all duration-300"></div>
-
-        <div id="no-results" class="hidden text-center py-20 bg-gray-950/20 rounded-2xl border border-dashed border-gray-800">
-            <div class="h-16 w-16 bg-gray-900 rounded-full flex items-center justify-center mx-auto mb-4 border border-gray-800">
-                <i class="fa-solid fa-magnifying-glass text-gray-600 text-2xl"></i>
-            </div>
-            <h3 class="text-lg font-bold text-gray-300">Nenhum projeto encontrado</h3>
-            <p class="text-gray-500 mt-1 max-w-sm mx-auto text-sm">Verifique os termos digitados ou experimente limpar os filtros.</p>
-        </div>
-    </main>
-
-    <script>
-        const SUPABASE_URL = "https://uptzkgvfdycxlqnsgokl.supabase.co";
-        const SUPABASE_KEY = "sb_publishable_9mJj4mF2-IJ5Y5WlSIkp7A_G9a9-f5e";
-        const TABLE = "repositorios-github";
-        const GITHUB_OWNER = "Adriele-Almeida";
-        const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
-        let rawProjectsData = [];
-        let state = {
-            searchQuery: "",
-            currentFilter: "all",
-            viewMode: "grid",
-            sortMode: "recent"
-        };
-
-        const projectsGrid = document.getElementById("projects-grid");
-        const searchInput = document.getElementById("search-input");
-        const clearSearchBtn = document.getElementById("clear-search");
-        const viewGridBtn = document.getElementById("view-grid");
-        const viewListBtn = document.getElementById("view-list");
-        const filterAllBtn = document.getElementById("filter-all");
-        const filterFavsBtn = document.getElementById("filter-favorites");
-        const sortToggleBtn = document.getElementById("sort-toggle");
-        const noResults = document.getElementById("no-results");
-        const toast = document.getElementById("toast");
-        const toastMessage = document.getElementById("toast-message");
-        const totalProjects = document.getElementById("stat-total-projects");
-
-        function projectLinks(repo) {
-            const encodedRepo = encodeURIComponent(repo);
-            return {
-                github: `https://github.com/${GITHUB_OWNER}/${encodedRepo}`,
-                descodificado: repo.toLowerCase() === "adriele-almeida.github.io"
-                    ? "https://adriele-almeida.github.io/"
-                    : `https://adriele-almeida.github.io/${encodedRepo}/`
-            };
-        }
-
-        function escapeHtml(value) {
-            return String(value ?? "")
-                .replaceAll("&", "&amp;")
-                .replaceAll("<", "&lt;")
-                .replaceAll(">", "&gt;")
-                .replaceAll('"', "&quot;")
-                .replaceAll("'", "&#039;");
-        }
-
-        function showToast(message) {
-            toastMessage.textContent = message;
-            toast.classList.remove("translate-y-20", "opacity-0");
-            toast.classList.add("translate-y-0", "opacity-100");
-            setTimeout(() => {
-                toast.classList.add("translate-y-20", "opacity-0");
-                toast.classList.remove("translate-y-0", "opacity-100");
-            }, 2500);
-        }
-
-        function parseTimestamp(value) {
-            if (!value) return null;
-            const timestamp = Date.parse(value);
-            return Number.isFinite(timestamp) ? timestamp : null;
-        }
-
-        function getActivityTimestamp(project) {
-            const candidates = [
-                parseTimestamp(project.added_at),
-                parseTimestamp(project.github_updated_at)
-            ].filter(Number.isFinite);
-
-            if (candidates.length > 0) {
-                return Math.max(...candidates);
-            }
-
-            return parseTimestamp(project.github_created_at);
-        }
-
-        function formatActivity(project) {
-            const timestamp = getActivityTimestamp(project);
-            if (!Number.isFinite(timestamp)) return "";
-
-            return new Intl.DateTimeFormat("pt-BR", {
-                day: "2-digit",
-                month: "2-digit",
-                year: "numeric",
-                hour: "2-digit",
-                minute: "2-digit",
-                hour12: false,
-                timeZone: "America/Sao_Paulo"
-            }).format(new Date(timestamp)).replace(",", " •");
-        }
-
-        function updateSortButton() {
-            const alphabetical = state.sortMode === "alphabetical";
-
-            sortToggleBtn.className = alphabetical
-                ? "shrink-0 h-[52px] w-[52px] rounded-xl bg-brand-600 border border-brand-500 text-white transition flex items-center justify-center shadow-lg shadow-brand-500/10"
-                : "shrink-0 h-[52px] w-[52px] rounded-xl bg-gray-900 border border-gray-800/80 text-gray-400 hover:text-white hover:bg-gray-800 transition flex items-center justify-center";
-
-            sortToggleBtn.title = alphabetical
-                ? "Ordem alfabética ativa. Clique para ordenar por atividade recente"
-                : "Ordenar alfabeticamente";
-        }
-
-        async function migrateLegacyFavorites() {
-            const migrationKey = "repositorios_github_favs_migrated_v1";
-            if (localStorage.getItem(migrationKey) === "1") return false;
-
-            let legacyFavorites = [];
-            try {
-                legacyFavorites = JSON.parse(localStorage.getItem("descodificado_favs") || "[]");
-            } catch {
-                legacyFavorites = [];
-            }
-
-            const ids = legacyFavorites
-                .map(Number)
-                .filter(Number.isFinite);
-
-            if (ids.length > 0) {
-                const { error } = await supabaseClient
-                    .from(TABLE)
-                    .update({ favorite: true })
-                    .in("id", ids);
-
-                if (error) {
-                    console.error("Erro ao migrar favoritos antigos:", error);
-                    return false;
-                }
-            }
-
-            localStorage.setItem(migrationKey, "1");
-            return ids.length > 0;
-        }
-
-        let syncInFlight = false;
-        let lastSyncAt = 0;
-        const SYNC_MIN_INTERVAL_MS = 60_000;
-
-        async function syncFromGitHub({ force = false } = {}) {
-            const now = Date.now();
-            if (syncInFlight || (!force && now - lastSyncAt < SYNC_MIN_INTERVAL_MS)) return;
-            syncInFlight = true;
-
-            try {
-                const { data, error } = await supabaseClient.functions.invoke("sync-repositorios-github", {
-                    body: { source: "dashboard" }
-                });
-
-                if (error || data?.ok !== true) {
-                    throw error || new Error(data?.error || "Sincronização incompleta");
-                }
-
-                lastSyncAt = Date.now();
-                await loadProjects({ migrateFavorites: false });
-            } catch (error) {
-                console.error("Erro ao sincronizar com GitHub:", error);
-                showToast("Falha ao atualizar projetos. Tente novamente.");
-            } finally {
-                syncInFlight = false;
-            }
-        }
-
-        async function loadProjects({ migrateFavorites = false } = {}) {
-            const { data, error } = await supabaseClient
-                .from(TABLE)
-                .select("id,name,repo,favorite,added_at,github_created_at,github_updated_at");
-
-            if (error) {
-                console.error("Erro ao carregar projetos:", error);
-                showToast("Erro ao carregar projetos.");
-                return;
-            }
-
-            rawProjectsData = (data || []).map(project => ({
-                ...project,
-                ...projectLinks(project.repo)
-            }));
-
-            totalProjects.textContent = rawProjectsData.length;
-
-            if (migrateFavorites) {
-                const migrated = await migrateLegacyFavorites();
-                if (migrated) {
-                    await loadProjects({ migrateFavorites: false });
-                    return;
-                }
-            }
-
-            render();
-        }
-
-        async function toggleFavorite(id) {
-            const project = rawProjectsData.find(item => item.id === id);
-            if (!project) return;
-
-            const previousValue = project.favorite;
-            const newValue = !previousValue;
-            project.favorite = newValue;
-            render();
-
-            const { error } = await supabaseClient
-                .from(TABLE)
-                .update({ favorite: newValue })
-                .eq("id", id);
-
-            if (error) {
-                console.error("Erro ao atualizar favorito:", error);
-                project.favorite = previousValue;
-                render();
-                showToast("Não foi possível atualizar o favorito.");
-                return;
-            }
-
-            showToast(newValue ? "Adicionado aos favoritos!" : "Removido dos favoritos!");
-        }
-
-        async function copyUrl(url, type) {
-            try {
-                await navigator.clipboard.writeText(url);
-            } catch {
-                const tempInput = document.createElement("input");
-                tempInput.value = url;
-                document.body.appendChild(tempInput);
-                tempInput.select();
-                document.execCommand("copy");
-                document.body.removeChild(tempInput);
-            }
-            showToast(`Link do ${type} copiado!`);
-        }
-
-        function normalizeText(value) {
-            return String(value || "")
-                .normalize("NFD")
-                .replace(/[\u0300-\u036f]/g, "")
-                .toLowerCase()
-                .trim();
-        }
-
-        function compareAlphabetical(a, b) {
-            const aName = String(a.name || "").trim();
-            const bName = String(b.name || "").trim();
-            const aStartsNumber = /^\d/.test(aName);
-            const bStartsNumber = /^\d/.test(bName);
-
-            if (aStartsNumber !== bStartsNumber) {
-                return aStartsNumber ? 1 : -1;
-            }
-
-            return normalizeText(aName).localeCompare(
-                normalizeText(bName),
-                "pt-BR",
-                { numeric: true, sensitivity: "base" }
-            );
-        }
-
-        function render() {
-            updateSortButton();
-
-            let filtered = rawProjectsData.filter(proj => {
-                const query = normalizeText(state.searchQuery);
-                const searchable = normalizeText([proj.name, proj.repo].join(" "));
-
-                const matchesSearch = searchable.includes(query);
-                if (state.currentFilter === "favorites") {
-                    return matchesSearch && proj.favorite;
-                }
-                return matchesSearch;
-            });
-
-            if (state.sortMode === "alphabetical") {
-                filtered.sort(compareAlphabetical);
-            } else {
-                filtered.sort((a, b) => {
-                    const aActivity = getActivityTimestamp(a) ?? 0;
-                    const bActivity = getActivityTimestamp(b) ?? 0;
-
-                    if (aActivity !== bActivity) {
-                        return bActivity - aActivity;
-                    }
-
-                    return compareAlphabetical(a, b);
-                });
-            }
-
-            projectsGrid.innerHTML = "";
-            if (filtered.length === 0) {
-                projectsGrid.classList.add("hidden");
-                noResults.classList.remove("hidden");
-                return;
-            }
-
-            projectsGrid.classList.remove("hidden");
-            noResults.classList.add("hidden");
-
-            if (state.viewMode === "grid") {
-                projectsGrid.className = "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 transition-all duration-300";
-
-                filtered.forEach(proj => {
-                    const activity = formatActivity(proj);
-                    const card = document.createElement("div");
-                    card.className = "bg-gray-900/60 border border-gray-800/80 rounded-2xl p-[18px] sm:p-5 hover:border-brand-500/50 hover:bg-gray-900 transition-all duration-300 hover:shadow-xl hover:shadow-brand-500/5 group relative flex flex-col justify-between min-h-[176px]";
-
-                    card.innerHTML = `
-                        <div class="flex items-start justify-between gap-4 mb-5">
-                            <div class="min-w-0 flex-1">
-                                <h3 class="text-[17px] sm:text-lg font-bold text-gray-100 group-hover:text-brand-400 transition line-clamp-2 leading-snug pt-0.5">
-                                    ${escapeHtml(proj.name)}
-                                </h3>
-                                ${activity ? `<p class="mt-1.5 text-[11px] leading-none font-medium text-gray-500">${escapeHtml(activity)}</p>` : ""}
-                            </div>
-                            <button onclick="toggleFavorite(${proj.id})" class="shrink-0 h-9 w-9 rounded-lg inline-flex items-center justify-center text-gray-500 hover:text-amber-400 hover:bg-gray-800/80 transition" title="Favoritar" aria-label="Favoritar">
-                                <i class="${proj.favorite ? 'fa-solid text-amber-400' : 'fa-regular'} fa-star text-base"></i>
-                            </button>
-                        </div>
-
-                        <div class="space-y-2 mt-auto">
-                            <div class="flex items-stretch gap-2">
-                                <a href="${proj.descodificado}" target="_blank" rel="noopener noreferrer" class="h-11 flex-1 inline-flex items-center justify-center gap-2 px-3 bg-brand-600 hover:bg-brand-500 text-white text-sm font-bold rounded-xl transition duration-200">
-                                    <i class="fa-solid fa-square-arrow-up-right text-xs"></i>
-                                    <span>Acessar Site</span>
-                                </a>
-                                <button onclick="copyUrl('${proj.descodificado}', 'Site')" class="h-11 w-11 shrink-0 bg-gray-800 hover:bg-gray-700 text-gray-400 hover:text-white rounded-xl transition inline-flex items-center justify-center" title="Copiar Link do Site" aria-label="Copiar Link do Site">
-                                    <i class="fa-solid fa-copy text-sm"></i>
-                                </button>
-                            </div>
-
-                            <div class="flex items-stretch gap-2">
-                                <a href="${proj.github}" target="_blank" rel="noopener noreferrer" class="h-11 flex-1 inline-flex items-center justify-center gap-2 px-3 bg-gray-800 hover:bg-gray-700 text-gray-200 text-sm font-semibold rounded-xl border border-gray-700/60 transition duration-200">
-                                    <i class="fa-brands fa-github text-sm"></i>
-                                    <span>Código GitHub</span>
-                                </a>
-                                <button onclick="copyUrl('${proj.github}', 'GitHub')" class="h-11 w-11 shrink-0 bg-gray-800 hover:bg-gray-700 text-gray-400 hover:text-white rounded-xl transition inline-flex items-center justify-center" title="Copiar Link do GitHub" aria-label="Copiar Link do GitHub">
-                                    <i class="fa-solid fa-copy text-sm"></i>
-                                </button>
-                            </div>
-                        </div>
-                    `;
-                    projectsGrid.appendChild(card);
-                });
-            } else {
-                projectsGrid.className = "flex flex-col gap-3 transition-all duration-300";
-
-                filtered.forEach(proj => {
-                    const activity = formatActivity(proj);
-                    const listRow = document.createElement("div");
-                    listRow.className = "bg-gray-900/60 border border-gray-800/80 rounded-xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:border-brand-500/40 hover:bg-gray-900 transition duration-200";
-
-                    listRow.innerHTML = `
-                        <div class="flex items-start justify-between gap-3 md:min-w-[280px]">
-                            <div class="min-w-0">
-                                <h3 class="text-[15px] font-bold text-gray-100">${escapeHtml(proj.name)}</h3>
-                                ${activity ? `<p class="mt-1.5 text-[11px] leading-none font-medium text-gray-500">${escapeHtml(activity)}</p>` : ""}
-                            </div>
-                            <button onclick="toggleFavorite(${proj.id})" class="shrink-0 h-9 w-9 rounded-lg inline-flex items-center justify-center text-gray-500 hover:text-amber-400 hover:bg-gray-800/80 transition" title="Favoritar" aria-label="Favoritar">
-                                <i class="${proj.favorite ? 'fa-solid text-amber-400' : 'fa-regular'} fa-star text-base"></i>
-                            </button>
-                        </div>
-
-                        <div class="flex flex-wrap items-center gap-3">
-                            <div class="flex items-center bg-gray-950/80 rounded-xl border border-gray-800/60 p-1">
-                                <a href="${proj.descodificado}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 bg-brand-600/90 hover:bg-brand-500 text-white text-xs font-semibold rounded-lg transition">
-                                    <i class="fa-solid fa-square-arrow-up-right mr-1.5"></i>Site
-                                </a>
-                                <button onclick="copyUrl('${proj.descodificado}', 'Site')" class="p-1.5 text-gray-400 hover:text-white transition ml-1" title="Copiar Link do Site">
-                                    <i class="fa-solid fa-copy text-xs"></i>
-                                </button>
-                            </div>
-
-                            <div class="flex items-center bg-gray-950/80 rounded-xl border border-gray-800/60 p-1">
-                                <a href="${proj.github}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 bg-gray-800 hover:bg-gray-700 text-gray-200 text-xs font-semibold rounded-lg transition">
-                                    <i class="fa-brands fa-github mr-1.5"></i>GitHub
-                                </a>
-                                <button onclick="copyUrl('${proj.github}', 'GitHub')" class="p-1.5 text-gray-400 hover:text-white transition ml-1" title="Copiar Link do GitHub">
-                                    <i class="fa-solid fa-copy text-xs"></i>
-                                </button>
-                            </div>
-                        </div>
-                    `;
-                    projectsGrid.appendChild(listRow);
-                });
-            }
-        }
-
-        searchInput.addEventListener("input", (e) => {
-            state.searchQuery = e.target.value;
-            if (state.searchQuery.trim() !== "") {
-                clearSearchBtn.classList.remove("hidden");
-            } else {
-                clearSearchBtn.classList.add("hidden");
-            }
-            render();
-        });
-
-        clearSearchBtn.addEventListener("click", () => {
-            searchInput.value = "";
-            state.searchQuery = "";
-            clearSearchBtn.classList.add("hidden");
-            render();
-        });
-
-        sortToggleBtn.addEventListener("click", () => {
-            state.sortMode = state.sortMode === "recent" ? "alphabetical" : "recent";
-            render();
-        });
-
-        viewGridBtn.addEventListener("click", () => {
-            state.viewMode = "grid";
-            viewGridBtn.className = "h-11 w-11 rounded-lg bg-gray-800 text-brand-400 transition flex items-center justify-center";
-            viewListBtn.className = "h-11 w-11 rounded-lg text-gray-400 hover:text-white transition flex items-center justify-center";
-            render();
-        });
-
-        viewListBtn.addEventListener("click", () => {
-            state.viewMode = "list";
-            viewListBtn.className = "h-11 w-11 rounded-lg bg-gray-800 text-brand-400 transition flex items-center justify-center";
-            viewGridBtn.className = "h-11 w-11 rounded-lg text-gray-400 hover:text-white transition flex items-center justify-center";
-            render();
-        });
-
-        filterAllBtn.addEventListener("click", () => {
-            state.currentFilter = "all";
-            filterAllBtn.className = "flex-1 h-11 px-4 rounded-lg text-sm font-semibold bg-brand-600 text-white transition duration-200";
-            filterFavsBtn.className = "flex-1 h-11 px-4 rounded-lg text-sm font-semibold text-gray-400 hover:text-white transition duration-200 flex items-center justify-center gap-2";
-            render();
-        });
-
-        filterFavsBtn.addEventListener("click", () => {
-            state.currentFilter = "favorites";
-            filterFavsBtn.className = "flex-1 h-11 px-4 rounded-lg text-sm font-semibold bg-brand-600 text-white transition duration-200 flex items-center justify-center gap-2";
-            filterAllBtn.className = "flex-1 h-11 px-4 rounded-lg text-sm font-semibold text-gray-400 hover:text-white transition duration-200";
-            render();
-        });
-
-        supabaseClient
-            .channel("repositorios-github-realtime")
-            .on(
-                "postgres_changes",
-                { event: "*", schema: "public", table: TABLE },
-                () => loadProjects({ migrateFavorites: false })
-            )
-            .subscribe((status) => {
-                if (status === "CHANNEL_ERROR") {
-                    console.error("Erro na conexão Realtime do Supabase.");
-                }
-            });
-
-        document.addEventListener("DOMContentLoaded", async () => {
-            await loadProjects({ migrateFavorites: true });
-            syncFromGitHub({ force: true });
-        });
-
-        document.addEventListener("visibilitychange", () => {
-            if (document.visibilityState === "visible") {
-                syncFromGitHub();
-            }
-        });
-    </script>
+    <button class="btn sync" id="sync" type="button"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5M3 21v-5h5"/></svg><span>Sincronizar agora</span></button>
+  </header>
+  <div class="bar">
+    <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Buscar por nome" aria-label="Buscar por nome" autocomplete="off" autocapitalize="off"></label>
+    <select id="vis" aria-label="Privacidade"><option value="">Privacidade</option><option value="private">Privados</option><option value="public">Públicos</option></select>
+    <select id="ord" aria-label="Ordenar"><option value="recent">Recentes</option><option value="name">Nome A–Z</option><option value="created">Mais antigos</option></select>
+  </div>
+  <div class="chips" id="chips" role="tablist" aria-label="Filtros"></div>
+  <main class="grid" id="grid" aria-live="polite"></main>
+  <div class="more" id="more" hidden><button class="btn" id="moreBtn" type="button">Mostrar mais</button></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const SB="https://uptzkgvfdycxlqnsgokl.supabase.co";
+const KEY="sb_publishable_9mJj4mF2-IJ5Y5WlSIkp7A_G9a9-f5e";
+const H={apikey:KEY,Authorization:"Bearer "+KEY};
+const I={
+  star:'<svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>',
+  open:'<svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg>',
+  copy:'<svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg>',
+  lock:'<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+  git:'<svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.2"/><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="9" r="2.2"/><path d="M6 8.2v7.6M18 11.2c0 3-6 2-12 5"/></svg>',
+  page:'<svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>',
+  tri:'<svg viewBox="0 0 24 24"><path d="M12 4 21 19H3z"/></svg>',
+  globe:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>'
+};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const fmt=d=>d?new Intl.DateTimeFormat("pt-BR",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit",timeZone:"America/Sao_Paulo"}).format(new Date(d)):"—";
+const fmtShort=d=>d?new Intl.DateTimeFormat("pt-BR",{day:"2-digit",month:"short",year:"numeric",timeZone:"America/Sao_Paulo"}).format(new Date(d)).replace(".",""):"—";
+const FILTERS=[["all","Todos"],["github","Só GitHub"],["pages","GitHub Pages"],["vercel","Vercel"],["fav","Favoritos"]];
+let items=[],favs=new Set(),filter="all",shown=60,syncLog=null,vercelAt=null;
+
+async function get(path){const r=await fetch(SB+"/rest/v1/"+path,{headers:H,cache:"no-store"});if(!r.ok)throw new Error(r.status);return r.json()}
+async function load(){
+  const [repos,vers,fav,log]=await Promise.all([
+    get("catalogo_repos_repositorios?select=*&limit=2000"),
+    get("catalogo_repos_vercel?select=*&limit=2000"),
+    get("catalogo_repos_favoritos?select=chave&limit=5000"),
+    get("catalogo_repos_sync_log?select=*&finalizado_em=not.is.null&erro=is.null&order=id.desc&limit=1")
+  ]);
+  favs=new Set(fav.map(f=>f.chave));syncLog=log[0]||null;
+  vercelAt=vers.reduce((m,v)=>!m||v.synced_at>m?v.synced_at:m,null);
+  const byRepo=new Map(),used=new Set();
+  for(const v of vers){if(v.repo_github_id!=null){(byRepo.get(Number(v.repo_github_id))||byRepo.set(Number(v.repo_github_id),[]).get(Number(v.repo_github_id))).push(v)}}
+  items=[];
+  for(const r of repos){
+    const vs=byRepo.get(Number(r.github_id))||[];vs.forEach(v=>used.add(v.project_id));
+    items.push({key:"repo:"+r.github_id,name:r.name,private:r.private,repo:r,vercel:vs,created:r.created_at,
+      last:[r.pushed_at,...vs.map(v=>v.last_deploy_at)].filter(Boolean).sort().pop()||r.updated_at});
+  }
+  for(const v of vers){if(used.has(v.project_id))continue;
+    items.push({key:"vercel:"+v.project_id,name:v.name,private:null,repo:null,vercel:[v],created:v.created_at,last:v.last_deploy_at||v.updated_at})}
+  render();
+}
+function matches(it){
+  if(filter==="github")return it.repo&&!it.repo.has_pages&&!it.vercel.length;
+  if(filter==="pages")return it.repo&&it.repo.has_pages;
+  if(filter==="vercel")return it.vercel.length>0;
+  if(filter==="fav")return favs.has(it.key);
+  return true;
+}
+function counts(){const c={};for(const [k] of FILTERS){filter0=filter;filter=k;c[k]=items.filter(matches).length;filter=filter0}return c}
+let filter0;
+function render(){
+  const c=counts();
+  $("chips").innerHTML=FILTERS.map(([k,l])=>`<button class="chip${filter===k?" on":""}" data-f="${k}" type="button" role="tab">${l}<small>${c[k]}</small></button>`).join("");
+  const q=norm($("q").value.trim()),vis=$("vis").value,ord=$("ord").value;
+  let list=items.filter(matches).filter(it=>!q||norm(it.name+" "+(it.repo?it.repo.full_name:"")+" "+it.vercel.map(v=>v.name).join(" ")).includes(q));
+  if(vis==="private")list=list.filter(i=>i.private===true);
+  if(vis==="public")list=list.filter(i=>i.private===false||(i.private===null));
+  list.sort(ord==="name"?(a,b)=>a.name.localeCompare(b.name,"pt-BR"):ord==="created"?(a,b)=>String(a.created).localeCompare(String(b.created)):(a,b)=>String(b.last).localeCompare(String(a.last)));
+  $("n-total").textContent=items.length;
+  const parts=[];
+  parts.push(syncLog?`Sincronizado em <b>${fmt(syncLog.finalizado_em)}</b>`:"Sem sincronização");
+  if(vercelAt)parts.push(`Vercel em <b>${fmt(vercelAt)}</b>`);
+  $("sync-info").innerHTML=parts.join(" · ");
+  const slice=list.slice(0,shown);
+  $("grid").innerHTML=slice.length?slice.map(card).join(""):'<div class="empty">Nada encontrado.</div>';
+  $("more").hidden=list.length<=shown;
+}
+function lk(label,url){if(!url)return"";return`<div class="lk"><a href="${esc(url)}" target="_blank" rel="noopener noreferrer"><span class="ic">${I.open}</span><i>${label}</i><span>${esc(url.replace(/^https?:\/\//,"").replace(/\/$/,""))}</span></a><button type="button" data-copy="${esc(url)}" aria-label="Copiar ${label}">${I.copy}</button></div>`}
+function card(it){
+  const r=it.repo,tags=[];
+  if(r)tags.push(`<span class="tag">${I.git}GitHub</span>`);
+  if(r&&r.has_pages)tags.push(`<span class="tag">${I.page}Pages</span>`);
+  if(it.vercel.length)tags.push(`<span class="tag">${I.tri}Vercel</span>`);
+  if(it.private===true)tags.push(`<span class="tag">${I.lock}Privado</span>`);
+  if(it.private===false)tags.push(`<span class="tag">Público</span>`);
+  const links=[];
+  if(r)links.push(lk("Repositório",r.html_url));
+  if(r&&r.has_pages)links.push(lk("Pages",r.pages_url));
+  for(const v of it.vercel){
+    links.push(lk(it.vercel.length>1?"Vercel":"Vercel",v.production_url));
+    if(v.custom_url)links.push(lk("Domínio",v.custom_url));
+  }
+  const fav=favs.has(it.key);
+  return`<article class="card"><div class="top"><div><h2 class="name">${esc(it.name)}</h2><div class="when">Última alteração · ${fmt(it.last)}</div></div><button class="icon${fav?" fav":""}" type="button" data-fav="${esc(it.key)}" aria-pressed="${fav}" aria-label="${fav?"Remover dos favoritos":"Favoritar"}">${I.star}</button></div><div class="tags">${tags.join("")}</div><div class="links">${links.join("")}</div></article>`;
+}
+function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),1800)}
+async function copy(t){
+  try{await navigator.clipboard.writeText(t)}catch{const a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;opacity:0";document.body.appendChild(a);a.select();a.setSelectionRange(0,99999);document.execCommand("copy");a.remove()}
+  toast("Link copiado");
+}
+async function toggleFav(key){
+  const on=!favs.has(key);on?favs.add(key):favs.delete(key);render();
+  try{
+    const r=on?await fetch(SB+"/rest/v1/catalogo_repos_favoritos",{method:"POST",headers:{...H,"Content-Type":"application/json",Prefer:"resolution=ignore-duplicates,return=minimal"},body:JSON.stringify({chave:key})})
+      :await fetch(SB+"/rest/v1/catalogo_repos_favoritos?chave=eq."+encodeURIComponent(key),{method:"DELETE",headers:H});
+    if(!r.ok)throw new Error(r.status);
+  }catch{on?favs.delete(key):favs.add(key);render();toast("Não foi possível salvar o favorito")}
+}
+async function sync(){
+  const b=$("sync");b.disabled=true;b.classList.add("spin");b.querySelector("span").textContent="Sincronizando…";
+  try{
+    const r=await fetch(SB+"/functions/v1/catalogo-repos-sync",{method:"POST",headers:{...H,"Content-Type":"application/json"},body:"{}"});
+    const j=await r.json();if(!j.ok)throw new Error(j.error||"erro");
+    await load();toast("Catálogo atualizado");
+  }catch(e){toast("Falha ao sincronizar")}
+  b.disabled=false;b.classList.remove("spin");b.querySelector("span").textContent="Sincronizar agora";
+}
+document.addEventListener("click",e=>{
+  const f=e.target.closest("[data-f]");if(f){filter=f.dataset.f;shown=60;render();return}
+  const c=e.target.closest("[data-copy]");if(c){copy(c.dataset.copy);return}
+  const s=e.target.closest("[data-fav]");if(s){toggleFav(s.dataset.fav)}
+});
+$("q").addEventListener("input",()=>{shown=60;render()});
+$("vis").addEventListener("change",()=>{shown=60;render()});
+$("ord").addEventListener("change",()=>{shown=60;render()});
+$("moreBtn").addEventListener("click",()=>{shown+=60;render()});
+$("sync").addEventListener("click",sync);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)load().catch(()=>{})});
+load().catch(()=>{$("sync-info").textContent="Falha ao carregar";$("grid").innerHTML='<div class="empty">Não foi possível carregar. Tente sincronizar.</div>'});
+</script>
 </body>
 </html>
