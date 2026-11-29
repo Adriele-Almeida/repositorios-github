@@ -4,25 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b0b0b">
-<title>Repositórios e apps publicados | Adriele Almeida</title>
-<meta name="description" content="Catálogo atualizado dos repositórios do GitHub e dos apps do Vercel.">
+<title>Repositórios | Adriele Almeida</title>
+<meta name="description" content="Repositórios do GitHub e apps do Vercel de Adriele Almeida, num só lugar.">
 <link rel="canonical" href="https://descodificado.com.br/repositorios-github/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Adriele Almeida">
-<meta property="og:title" content="Repositórios e apps publicados | Adriele Almeida">
-<meta property="og:description" content="Catálogo atualizado dos repositórios do GitHub e dos apps do Vercel.">
+<meta property="og:title" content="Repositórios | Adriele Almeida">
+<meta property="og:description" content="Repositórios do GitHub e apps do Vercel de Adriele Almeida, num só lugar.">
 <meta property="og:url" content="https://descodificado.com.br/repositorios-github/">
 <meta property="og:image" content="https://descodificado.com.br/repositorios-github/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Repositórios e apps publicados | Adriele Almeida">
-<meta name="twitter:description" content="Catálogo atualizado dos repositórios do GitHub e dos apps do Vercel.">
+<meta name="twitter:title" content="Repositórios | Adriele Almeida">
+<meta name="twitter:description" content="Repositórios do GitHub e apps do Vercel de Adriele Almeida, num só lugar.">
 <meta name="twitter:image" content="https://descodificado.com.br/repositorios-github/og.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Repositórios">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png">
 <style>
@@ -30,14 +33,19 @@
 [hidden]{display:none!important}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;border:0;outline:none}
 html,body{margin:0;background:var(--bg);min-height:100%}
-body{color:var(--text);font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;background:radial-gradient(780px 380px at 100% -8%,#1a2200 0,transparent 62%),var(--bg);padding:calc(18px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom))}
+body{color:var(--text);font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;background:radial-gradient(780px 380px at 100% -8%,#1a2200 0,transparent 62%),var(--bg);padding:0 16px calc(28px + env(safe-area-inset-bottom))}
 .wrap{max-width:1120px;margin:0 auto}
 svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .lift{background:linear-gradient(160deg,#1d1d1d,#121212);box-shadow:inset 1px 1px 1.5px #ffffff16,inset -3px -5px 10px #00000080,0 10px 22px #00000059;border-radius:16px}
-header{margin-bottom:20px}
-h1{margin:0;font-size:clamp(28px,8vw,40px);letter-spacing:-.04em;font-weight:650;line-height:1.05}
-.kicker{color:var(--muted);font-size:13px;margin:6px 0 14px}
-.sync-box{display:flex;flex-direction:column;gap:2px;margin:0 0 14px}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.logo{width:48px;height:48px;border-radius:13px;flex:none;box-shadow:0 8px 16px #0008,inset 1px 1px 1px #ffffff20}
+.ttl{min-width:0;flex:1}
+h1{margin:0;font-size:22px;letter-spacing:-.03em;font-weight:700;line-height:1.1}
+.ttl p{margin:3px 0 0;color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat{flex:none;min-width:64px;padding:7px 10px;border-radius:13px;display:flex;flex-direction:column;align-items:center}
+.stat b{font-size:20px;line-height:1;font-variant-numeric:tabular-nums}
+.stat span{margin-top:3px;font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.sync-box{display:flex;flex-direction:column;gap:2px;margin:6px 0 14px}
 .sync-box .lbl{color:var(--muted);font-size:12px;letter-spacing:.01em}
 .sync-box .when{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;width:100%;padding:0 16px;border-radius:14px;background:linear-gradient(160deg,#222,#141414);color:var(--text);font:inherit;font-size:15px;font-weight:600;box-shadow:inset 1px 1px 1.5px #ffffff18,inset -3px -5px 8px #00000080,0 8px 16px #0006;cursor:pointer}
@@ -46,15 +54,30 @@ h1{margin:0;font-size:clamp(28px,8vw,40px);letter-spacing:-.04em;font-weight:650
 .led{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 #C2E30000;opacity:0;flex:none}
 .busy .led{opacity:1;animation:pulse 1.2s ease-in-out infinite}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 #C2E30000;opacity:.55}50%{box-shadow:0 0 10px 3px #C2E30066;opacity:1}}
-.bar{display:flex;flex-direction:column;gap:10px;margin:16px 0 12px}
-.search{position:relative}
-input[type=search],select{width:100%;min-height:48px;border-radius:14px;background:linear-gradient(160deg,#1a1a1a,#111);color:var(--text);font:inherit;font-size:16px;padding:0 14px;box-shadow:inset 1px 1px 1.5px #ffffff10,inset -2px -3px 6px #00000070;-webkit-appearance:none;appearance:none}
-
-select{padding-right:36px;background-image:linear-gradient(45deg,transparent 50%,#8d8f8a 50%),linear-gradient(135deg,#8d8f8a 50%,transparent 50%),linear-gradient(160deg,#1a1a1a,#111);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%,0 0;background-size:5px 5px,5px 5px,auto;background-repeat:no-repeat}
-.filters{display:grid;grid-template-columns:1fr;gap:10px}
-input:focus-visible,select:focus-visible,.btn:focus-visible,.chip:focus-visible,.icon:focus-visible,.lk a:focus-visible,.copy:focus-visible{box-shadow:inset 1px 1px 1.5px #ffffff14,0 0 0 4px #C2E3002a,0 0 18px #C2E30033}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.chips::-webkit-scrollbar{display:none}
+input[type=search]{width:100%;min-height:48px;border-radius:14px;background:linear-gradient(160deg,#1a1a1a,#111);color:var(--text);font:inherit;font-size:16px;padding:0 14px;box-shadow:inset 1px 1px 1.5px #ffffff10,inset -2px -3px 6px #00000070;-webkit-appearance:none;appearance:none}
+input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none}
+.dock{position:sticky;top:0;z-index:6;margin:0 -16px 0;padding:calc(12px + env(safe-area-inset-top)) 16px 14px;background:linear-gradient(var(--bg) 80%,#0b0b0b00)}
+.acts{display:grid;grid-template-columns:52px 1fr 1fr;gap:10px}
+.acts .btn{min-height:50px;padding:0 10px;white-space:nowrap}
+.acts .sq{padding:0}
+.btn.on .led,.btn.busy .led{opacity:1}
+.sq svg{width:20px;height:20px}
+.sq.on svg{color:var(--lime)}
+.btn.on .led{box-shadow:0 0 8px 1px #C2E30055}
+.sbox{display:flex;gap:10px;margin-top:10px}
+.sbox input{flex:1;min-width:0}
+.sbox .sq{width:48px;flex:none;min-height:48px;padding:0}
+.sbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:14px}
+.sorts{flex:none;display:flex;gap:8px;margin-left:auto}
+.sortb{position:relative;flex:none;min-height:44px;min-width:60px;padding:0 10px;border-radius:999px;background:linear-gradient(160deg,#1b1b1b,#121212);color:var(--muted);font:inherit;font-size:13px;font-weight:700;box-shadow:inset 1px 1px 1px #ffffff12,inset -2px -3px 6px #0006;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px}
+.sortb.on{color:var(--text)}
+.sortb .dir{width:16px;height:16px}
+.sortb .dir .u,.sortb .dir .d{opacity:.35}
+.sortb.on .dir .lit{opacity:1;stroke:var(--lime)}
+.sortb .led{position:absolute;top:6px;right:8px;width:5px;height:5px}
+.sortb.on .led{opacity:1;box-shadow:0 0 6px 1px #C2E30066}
+input:focus-visible,.sortb:focus-visible,.menu button:focus-visible,.btn:focus-visible,.chip:focus-visible,.icon:focus-visible,.lk a:focus-visible,.copy:focus-visible{box-shadow:inset 1px 1px 1.5px #ffffff14,0 0 0 4px #C2E3002a,0 0 18px #C2E30033}
+.chips{display:contents}
 .chip{flex:none;min-height:44px;padding:0 14px;border-radius:999px;background:linear-gradient(160deg,#1b1b1b,#121212);color:var(--muted);font:inherit;font-size:13px;font-weight:600;box-shadow:inset 1px 1px 1px #ffffff12,inset -2px -3px 6px #0006;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
 .chip small{font-size:11px;opacity:.8}
 .chip.on{color:var(--text)}
@@ -78,13 +101,10 @@ input:focus-visible,select:focus-visible,.btn:focus-visible,.chip:focus-visible,
 .toast{position:fixed;left:16px;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));background:linear-gradient(160deg,#222,#161616);color:var(--text);padding:14px 16px;border-radius:14px;font-size:14px;font-weight:550;box-shadow:inset 1px 1px 1px #ffffff14,0 16px 32px #0008;opacity:0;transform:translateY(12px);pointer-events:none;transition:.22s;z-index:9;text-align:center}
 .toast.on{opacity:1;transform:none}
 @media(min-width:640px){
-  body{padding:28px 22px 48px}
-  .btn.sync{width:auto;min-width:200px}
-  header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
-  .bar{flex-direction:row;flex-wrap:wrap;align-items:stretch}
-  .search{flex:1 1 240px}
-  .filters{width:auto;flex:0 0 auto;grid-template-columns:auto}
-  select{width:auto;min-width:150px}
+  body{padding:0 22px 48px}
+  .dock{margin:0 -22px;padding-left:22px;padding-right:22px}
+  .acts{grid-template-columns:52px 180px 220px;justify-content:start}
+  .sbox{max-width:480px}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 }
 @media(min-width:980px){
@@ -94,24 +114,30 @@ input:focus-visible,select:focus-visible,.btn:focus-visible,.chip:focus-visible,
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <div>
-      <h1>Repositórios e apps</h1>
-      <p class="kicker" id="n-total">– itens</p>
-      <div class="sync-box">
-        <span class="lbl">Sincronizado em</span>
-        <span class="when" id="sync-when">—</span>
-      </div>
+  <div class="dock" id="dock">
+    <div class="brand">
+      <img class="logo" src="icon-192.png" width="48" height="48" alt="">
+      <div class="ttl"><h1>Repositórios</h1><p>Adriele Almeida • Estrategista Digital</p></div>
+      <div class="stat lift"><b id="n-total">–</b><span>Projetos</span></div>
     </div>
-    <button class="btn sync lift" id="sync" type="button"><i class="led" aria-hidden="true"></i><span>Sincronizar agora</span></button>
-  </header>
-  <div class="bar">
-    <label class="search"><input id="q" type="search" placeholder="Buscar por nome" aria-label="Buscar por nome" autocomplete="off" autocapitalize="off"></label>
-    <div class="filters">
-      <select id="ord" aria-label="Ordenar"><option value="recent">Recentes</option><option value="name">Nome A–Z</option><option value="created">Mais antigos</option></select>
+    <div class="acts">
+      <button class="btn sq lift" id="searchBtn" type="button" aria-label="Buscar" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+      <button class="btn lift" id="favBtn" type="button" aria-pressed="false"><i class="led" aria-hidden="true"></i><span>Favoritos</span></button>
+      <button class="btn sync lift" id="sync" type="button"><i class="led" aria-hidden="true"></i><span>Sincronizar</span></button>
+    </div>
+    <div class="sbox" id="sbox" hidden>
+      <input id="q" type="search" placeholder="Buscar por nome" aria-label="Buscar por nome" autocomplete="off" autocapitalize="off">
+      <button class="btn sq lift" id="searchX" type="button" aria-label="Fechar busca"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </div>
   </div>
-  <div class="chips" id="chips" role="tablist" aria-label="Filtros"></div>
+  <div class="sync-box"><span class="lbl">Sincronizado em</span><span class="when" id="sync-when">—</span></div>
+  <div class="sbar">
+    <div class="chips" id="chips" role="tablist" aria-label="Filtros"></div>
+    <div class="sorts">
+      <button class="sortb" id="sortAz" type="button" aria-label="Ordem alfabética"><i class="led" aria-hidden="true"></i><svg class="dir" viewBox="0 0 16 16"><path class="u" d="M4.5 13V3M2 5.5 4.5 3 7 5.5"/><path class="d" d="M11.5 3v10M9 10.5l2.5 2.5 2.5-2.5"/></svg><span>Aa</span></button>
+      <button class="sortb on" id="sortDt" type="button" aria-label="Ordem por data"><i class="led" aria-hidden="true"></i><svg class="dir" viewBox="0 0 16 16"><path class="u" d="M4.5 13V3M2 5.5 4.5 3 7 5.5"/><path class="d" d="M11.5 3v10M9 10.5l2.5 2.5 2.5-2.5"/></svg><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg></button>
+    </div>
+  </div>
   <main class="grid" id="grid" aria-live="polite"></main>
   <div class="more" id="more" hidden><button class="btn" id="moreBtn" type="button">Mostrar mais</button></div>
 </div>
@@ -129,7 +155,8 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const fmtDia=d=>d?new Intl.DateTimeFormat("pt-BR",{day:"2-digit",month:"2-digit",year:"numeric",timeZone:"America/Sao_Paulo"}).format(new Date(d)):"";
 const norm=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 const fmt=d=>d?new Intl.DateTimeFormat("pt-BR",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit",timeZone:"America/Sao_Paulo"}).format(new Date(d)):"—";
-const FILTERS=[["all","Todos"],["vercel","Vercel"],["pages","GitHub Pages"],["github","Só GitHub"],["fav","Favoritos"]];
+const FILTERS=[["all","Todos"],["vercel","Vercel"],["pages","GitHub Pages"],["github","Só GitHub"]];
+let favOnly=false,sortKey="date",dirName=1,dirDate=-1; // dirName 1=A–Z, dirDate -1=mais recente primeiro
 let items=[],favs=new Set(),filter="all",shown=60,syncAt=null;
 
 async function get(path){const r=await fetch(SB+"/rest/v1/"+path,{headers:H,cache:"no-store"});if(!r.ok)throw new Error(r.status);return r.json()}
@@ -161,41 +188,59 @@ async function load(){
   render();
 }
 function matches(it){
+  if(favOnly&&!favs.has(it.key))return false;
   if(filter==="github")return it.repo&&!it.repo.has_pages&&!it.vercel.length;
   if(filter==="pages")return it.repo&&it.repo.has_pages;
   if(filter==="vercel")return it.vercel.length>0;
-  if(filter==="fav")return favs.has(it.key);
   return true;
 }
 function counts(){const keep=filter,c={};for(const [k] of FILTERS){filter=k;c[k]=items.filter(matches).length}filter=keep;return c}
 function render(){
   const c=counts();
   $("chips").innerHTML=FILTERS.map(([k,l])=>`<button class="chip${filter===k?" on":""}" data-f="${k}" type="button" role="tab">${l}<small>${c[k]}</small></button>`).join("");
-  const q=norm($("q").value.trim()),ord=$("ord").value;
+  $("favBtn").classList.toggle("on",favOnly);$("favBtn").setAttribute("aria-pressed",favOnly);
+  for(const [id,key,d] of [["sortAz","name",dirName],["sortDt","date",dirDate]]){
+    const el=$(id),on=sortKey===key,down=d===(key==="name"?1:-1);
+    el.classList.toggle("on",on);
+    el.querySelectorAll(".dir path").forEach(p=>p.classList.remove("lit"));
+    el.querySelector(down?".d":".u").classList.add("lit");
+    el.setAttribute("aria-pressed",on);
+    el.setAttribute("aria-label",key==="name"?(down?"Ordem alfabética A a Z":"Ordem alfabética Z a A"):(down?"Mais recentes primeiro":"Mais antigos primeiro"));
+  }
+  const qv=$("q").value.trim(),q=norm(qv);
+  $("searchBtn").classList.toggle("on",!$("sbox").hidden||!!qv);
   let list=items.filter(matches).filter(it=>{
     if(!q)return true;
     const hay=[it.titulo,it.name,it.repo&&it.repo.full_name,it.repo&&it.repo.name,...it.vercel.map(v=>v.name)].filter(Boolean).join(" ");
     return norm(hay).includes(q);
   });
-  list.sort(ord==="name"?(a,b)=>a.titulo.localeCompare(b.titulo,"pt-BR"):ord==="created"?(a,b)=>String(a.created).localeCompare(String(b.created)):(a,b)=>String(b.last).localeCompare(String(a.last)));
-  $("n-total").textContent=items.length+" itens";
+  list.sort(sortKey==="name"?(a,b)=>dirName*a.titulo.localeCompare(b.titulo,"pt-BR"):(a,b)=>dirDate*String(a.last||"").localeCompare(String(b.last||"")));
+  $("n-total").textContent=items.length;
   $("sync-when").textContent=fmt(syncAt);
   const slice=list.slice(0,shown);
-  $("grid").innerHTML=slice.length?slice.map(card).join(""):'<div class="empty">'+(filter==="fav"&&!q?"Nenhum favorito marcado.":"Nada encontrado.")+'</div>';
+  $("grid").innerHTML=slice.length?slice.map(card).join(""):'<div class="empty">'+(favOnly&&!q&&filter==="all"?"Nenhum favorito marcado.":"Nada encontrado.")+'</div>';
   $("more").hidden=list.length<=shown;
 }
-function lk(label,url,primary){
-  if(!url)return"";
+function lk(label,url){
   return `<div class="lk"><a href="${esc(url)}" target="_blank" rel="noopener noreferrer"><span>${esc(label)}</span></a><button class="copy" type="button" data-copy="${esc(url)}" data-type="${esc(label)}" title="Copiar link de ${esc(label)}" aria-label="Copiar link de ${esc(label)}">${I.copy}</button></div>`;
 }
+const urlKey=u=>String(u).toLowerCase().replace(/^https?:\/\/(www\.)?/,"").replace(/\/+$/,"");
+function linksOf(it){
+  const r=it.repo,out=[],seen=new Set();
+  const add=(label,url)=>{if(!url)return;const k=urlKey(url);if(seen.has(k))return;seen.add(k);out.push([label,url])};
+  const dom=[...new Set(it.vercel.map(v=>v.custom_url).filter(Boolean))];
+  const vcl=[...new Set(it.vercel.flatMap(v=>[v.production_url]).filter(Boolean))];
+  add("App",it.app||dom[0]||null);
+  dom.forEach(u=>add("Domínio",u));
+  vcl.forEach((u,i)=>add(vcl.length>1&&i>0?"Vercel "+(i+1):"Vercel",u));
+  if(r&&r.has_pages)add("Pages",r.pages_url);
+  if(!vcl.length&&!out.length&&it.vercel[0])add("Vercel",it.vercel[0].dashboard_url);
+  if(r)add("Repositório",r.html_url);
+  return out;
+}
 function card(it){
-  const r=it.repo,links=[];
-  let app=it.app;
-  if(app)links.push(lk("App",app));
-  else if(!r&&it.vercel[0]&&it.vercel[0].dashboard_url)links.push(lk("Vercel",it.vercel[0].dashboard_url));
-  if(r&&r.html_url&&r.html_url!==app)links.push(lk("Repositório",r.html_url));
   const fav=favs.has(it.key);
-  return `<article class="card lift"><div class="top"><div><h2 class="name">${esc(it.titulo)}</h2><div class="when">${fmtDia(it.last)}</div></div><button class="icon${fav?" fav":""}" type="button" data-fav="${esc(it.key)}" aria-pressed="${fav}" aria-label="${fav?"Remover dos favoritos":"Favoritar"}">${I.star}</button></div><div class="links">${links.join("")}</div></article>`;
+  return `<article class="card lift"><div class="top"><div><h2 class="name">${esc(it.titulo)}</h2><div class="when">${fmtDia(it.last)}</div></div><button class="icon${fav?" fav":""}" type="button" data-fav="${esc(it.key)}" aria-pressed="${fav}" aria-label="${fav?"Remover dos favoritos":"Favoritar"}">${I.star}</button></div><div class="links">${linksOf(it).map(([l,u])=>lk(l,u)).join("")}</div></article>`;
 }
 function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),2400)}
 async function copyUrl(url,type){
@@ -228,19 +273,29 @@ async function sync(){
     const n=j.github_total!=null?j.github_total+" repositórios":items.length+" itens";
     toast("Atualizado agora · "+n);
   }catch{toast("Não foi possível sincronizar")}
-  b.disabled=false;b.classList.remove("busy");b.querySelector("span").textContent="Sincronizar agora";
+  b.disabled=false;b.classList.remove("busy");b.querySelector("span").textContent="Sincronizar";
 }
+function openSearch(){$("sbox").hidden=false;$("searchBtn").setAttribute("aria-expanded","true");render();$("q").focus()}
+function closeSearch(clear){if(clear)$("q").value="";$("sbox").hidden=true;$("searchBtn").setAttribute("aria-expanded","false");shown=60;render()}
 document.addEventListener("click",e=>{
-  const f=e.target.closest("[data-f]");if(f){filter=f.dataset.f;shown=60;render();return}
-  const c=e.target.closest("[data-copy]");if(c){copyUrl(c.dataset.copy,c.dataset.type||"link");return}
-  const s=e.target.closest("[data-fav]");if(s){toggleFav(s.dataset.fav)}
+  const t=e.target;
+  if(!$("sbox").hidden&&!$("q").value.trim()&&!t.closest("#sbox")&&!t.closest("#searchBtn"))closeSearch(false);
+  const f=t.closest("[data-f]");if(f){filter=f.dataset.f;shown=60;render();return}
+  const c=t.closest("[data-copy]");if(c){copyUrl(c.dataset.copy,c.dataset.type||"link");return}
+  const s=t.closest("[data-fav]");if(s){toggleFav(s.dataset.fav)}
 });
+$("searchBtn").addEventListener("click",()=>{$("sbox").hidden?openSearch():(!$("q").value.trim()?closeSearch(false):$("q").focus())});
+$("searchX").addEventListener("click",()=>closeSearch(true));
+$("favBtn").addEventListener("click",()=>{favOnly=!favOnly;shown=60;render()});
+$("sortAz").addEventListener("click",()=>{if(sortKey==="name")dirName=-dirName;else sortKey="name";shown=60;render()});
+$("sortDt").addEventListener("click",()=>{if(sortKey==="date")dirDate=-dirDate;else sortKey="date";shown=60;render()});
 $("q").addEventListener("input",()=>{shown=60;render()});
-$("ord").addEventListener("change",()=>{shown=60;render()});
+$("q").addEventListener("keydown",e=>{if(e.key==="Escape")closeSearch(true)});
 $("moreBtn").addEventListener("click",()=>{shown+=60;render()});
 $("sync").addEventListener("click",sync);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)load().catch(()=>{})});
 load().catch(()=>{$("sync-when").textContent="Falha ao carregar";$("grid").innerHTML='<div class="empty">Não foi possível carregar. Tente sincronizar.</div>'});
+if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 </script>
 </body>
 </html>
