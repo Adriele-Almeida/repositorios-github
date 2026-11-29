@@ -4,26 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b0b0b">
-<title>Repositórios | Adriele Almeida</title>
+<title>Painel GitHub • Repositórios</title>
 <meta name="description" content="Repositórios do GitHub e apps do Vercel de Adriele Almeida, num só lugar.">
 <link rel="canonical" href="https://descodificado.com.br/repositorios-github/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Adriele Almeida">
-<meta property="og:title" content="Repositórios | Adriele Almeida">
+<meta property="og:title" content="Painel GitHub • Repositórios">
 <meta property="og:description" content="Repositórios do GitHub e apps do Vercel de Adriele Almeida, num só lugar.">
 <meta property="og:url" content="https://descodificado.com.br/repositorios-github/">
 <meta property="og:image" content="https://descodificado.com.br/repositorios-github/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Repositórios | Adriele Almeida">
+<meta name="twitter:title" content="Painel GitHub • Repositórios">
 <meta name="twitter:description" content="Repositórios do GitHub e apps do Vercel de Adriele Almeida, num só lugar.">
 <meta name="twitter:image" content="https://descodificado.com.br/repositorios-github/og.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="apple-mobile-web-app-title" content="Repositórios">
+<meta name="apple-mobile-web-app-title" content="Painel GitHub • Repositórios">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -93,6 +93,7 @@ input:focus-visible,.sortb:focus-visible,.mini:focus-visible,.hit:focus-visible,
 .on>.dot{opacity:1}
 .brand{display:flex;align-items:center;gap:12px}
 .logo{width:40px;height:40px;border-radius:12px;flex:none;display:block}
+.brand h1{flex:1;min-width:0}
 .dock{position:sticky;top:0;z-index:6;background:linear-gradient(var(--bg) 85%,#0b0b0b00);margin:calc(-8px - env(safe-area-inset-top)) 0 0;padding:calc(8px + env(safe-area-inset-top)) 0 12px}
 .acts{display:flex;gap:10px}
 .acts .btn{width:auto;flex:1 1 auto}
@@ -112,9 +113,9 @@ input::-webkit-search-cancel-button{-webkit-appearance:none}
 .atalhos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 14px}
 .atalhos:empty{display:none}
 .tile{position:relative;height:96px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;min-width:0}
-.tile .nm{margin:0;font-size:14px;font-weight:650;letter-spacing:-.02em;line-height:1.25;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.hit{position:absolute;inset:0;border-radius:16px;z-index:1}
-.tact{position:relative;z-index:2;display:flex;gap:6px}
+.tile .nm{margin:0;pointer-events:none;font-size:14px;font-weight:650;letter-spacing:-.02em;line-height:1.25;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hit{position:absolute;inset:0;border-radius:16px;z-index:1;display:block;padding:12px;color:inherit;text-decoration:none}
+.tact{position:relative;z-index:2;display:flex;gap:6px;margin-top:auto}
 .mini{width:32px;height:32px;border-radius:10px;flex:none;display:grid;place-items:center;background:linear-gradient(160deg,#1c1c1c,#131313);box-shadow:inset 1px 1px 1px #ffffff14,inset -2px -3px 6px #00000070,0 6px 12px #0005;color:var(--muted);cursor:pointer;padding:0}
 .mini svg{width:15px;height:15px}
 .mini.cp{color:var(--lime)}
@@ -122,9 +123,9 @@ input::-webkit-search-cancel-button{-webkit-appearance:none}
 .modal{position:fixed;inset:0;z-index:20;background:#000a;display:grid;place-items:center;padding:24px}
 .modal .box{width:100%;max-width:340px;padding:18px 16px 16px;display:flex;flex-direction:column;gap:14px}
 .modal p{margin:0;font-size:18px;font-weight:650;letter-spacing:-.02em;line-height:1.25;overflow-wrap:anywhere}
-.sbar{display:flex;gap:8px;align-items:flex-start}
-.sbar .chips{flex:1;min-width:0}
-.sorts{display:flex;gap:8px;padding-top:2px;flex:none}
+.sbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:2px 0 14px}
+.sbar .chips,.sbar .sorts{display:contents}
+#sortAz{margin-left:auto}
 .sortb{position:relative;flex:none;min-height:44px;min-width:52px;padding:0 12px;border-radius:999px;background:linear-gradient(160deg,#1b1b1b,#121212);color:var(--muted);font:inherit;font-size:13px;font-weight:600;box-shadow:inset 1px 1px 1px #ffffff12,inset -2px -3px 6px #0006;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px}
 .sortb.on{color:var(--text)}
 .sortb .dot{position:absolute;top:7px;right:7px}
@@ -137,7 +138,7 @@ input::-webkit-search-cancel-button{-webkit-appearance:none}
 <div class="wrap">
   <header>
     <div>
-      <div class="brand"><img class="logo" src="icon-192.png" width="40" height="40" alt=""><h1>Repositórios</h1></div>
+      <div class="brand"><img class="logo" src="icon-192.png" width="40" height="40" alt=""><h1>Painel GitHub • Repositórios</h1></div>
       <p class="kicker" id="n-total">– itens</p>
       <div class="sync-box">
         <span class="lbl">Sincronizado em</span>
@@ -259,7 +260,7 @@ function render(){
   renderAtalhos();
 }
 function renderAtalhos(){
-  $("atalhos").innerHTML=atalhos.map(a=>`<div class="tile lift"><h3 class="nm">${esc(a.nome)}</h3><a class="hit" href="${esc(a.url)}" target="_blank" rel="noopener noreferrer" aria-label="Abrir ${esc(a.nome)}"></a><div class="tact"><button class="mini" type="button" data-edit="${esc(a.id)}" aria-label="Editar ${esc(a.nome)}"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg></button><button class="mini cp" type="button" data-cpa="${esc(a.id)}" aria-label="Copiar link de ${esc(a.nome)}">${I.copy}</button><button class="mini" type="button" data-del="${esc(a.id)}" aria-label="Excluir ${esc(a.nome)}"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div></div>`).join("");
+  $("atalhos").innerHTML=atalhos.map(a=>`<div class="tile lift"><a class="hit" href="${esc(a.url)}" target="_blank" rel="noopener noreferrer" aria-label="Abrir ${esc(a.nome)}"><h3 class="nm">${esc(a.nome)}</h3></a><div class="tact"><button class="mini" type="button" data-edit="${esc(a.id)}" aria-label="Editar ${esc(a.nome)}"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg></button><button class="mini cp" type="button" data-cpa="${esc(a.id)}" aria-label="Copiar link de ${esc(a.nome)}">${I.copy}</button><button class="mini" type="button" data-del="${esc(a.id)}" aria-label="Excluir ${esc(a.nome)}"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div></div>`).join("");
 }
 function lk(label,url){
   return `<div class="lk"><a href="${esc(url)}" target="_blank" rel="noopener noreferrer"><span>${esc(label)}</span></a><button class="copy" type="button" data-copy="${esc(url)}" data-type="${esc(label)}" title="Copiar link de ${esc(label)}" aria-label="Copiar link de ${esc(label)}">${I.copy}</button></div>`;

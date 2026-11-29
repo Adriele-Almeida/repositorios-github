@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Repositórios",
-  "short_name": "Repositórios",
+  "name": "Painel GitHub • Repositórios",
+  "short_name": "Painel GitHub",
   "description": "Repositórios do GitHub e apps do Vercel de Adriele Almeida.",
   "lang": "pt-BR",
   "start_url": "./",
