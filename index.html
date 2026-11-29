@@ -5,20 +5,20 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b0b0b">
 <title>Repositórios e apps publicados | Adriele Almeida</title>
-<meta name="description" content="Catálogo sempre atualizado dos repositórios do GitHub e dos apps do Vercel, com links para abrir e copiar.">
+<meta name="description" content="Catálogo atualizado dos repositórios do GitHub e dos apps do Vercel.">
 <link rel="canonical" href="https://descodificado.com.br/repositorios-github/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Adriele Almeida">
 <meta property="og:title" content="Repositórios e apps publicados | Adriele Almeida">
-<meta property="og:description" content="Catálogo sempre atualizado dos repositórios do GitHub e dos apps do Vercel, com links para abrir e copiar.">
+<meta property="og:description" content="Catálogo atualizado dos repositórios do GitHub e dos apps do Vercel.">
 <meta property="og:url" content="https://descodificado.com.br/repositorios-github/">
 <meta property="og:image" content="https://descodificado.com.br/repositorios-github/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Repositórios e apps publicados | Adriele Almeida">
-<meta name="twitter:description" content="Catálogo sempre atualizado dos repositórios do GitHub e dos apps do Vercel, com links para abrir e copiar.">
+<meta name="twitter:description" content="Catálogo atualizado dos repositórios do GitHub e dos apps do Vercel.">
 <meta name="twitter:image" content="https://descodificado.com.br/repositorios-github/og.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Repositórios">
@@ -47,15 +47,14 @@ h1{margin:0;font-size:clamp(28px,8vw,40px);letter-spacing:-.04em;font-weight:650
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 #C2E30000;opacity:.55}50%{box-shadow:0 0 10px 3px #C2E30066;opacity:1}}
 .bar{display:flex;flex-direction:column;gap:10px;margin:16px 0 12px}
 .search{position:relative}
-.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--lime);pointer-events:none}
 input[type=search],select{width:100%;min-height:48px;border-radius:14px;background:linear-gradient(160deg,#1a1a1a,#111);color:var(--text);font:inherit;font-size:16px;padding:0 14px;box-shadow:inset 1px 1px 1.5px #ffffff10,inset -2px -3px 6px #00000070;-webkit-appearance:none;appearance:none}
-input[type=search]{padding-left:42px}
+
 select{padding-right:36px;background-image:linear-gradient(160deg,#1a1a1a,#111),linear-gradient(45deg,transparent 50%,#8d8f8a 50%),linear-gradient(135deg,#8d8f8a 50%,transparent 50%);background-position:0 0,calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:auto,5px 5px,5px 5px;background-repeat:no-repeat}
-.filters{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.filters{display:grid;grid-template-columns:1fr;gap:10px}
 input:focus-visible,select:focus-visible,.btn:focus-visible,.chip:focus-visible,.icon:focus-visible,.lk a:focus-visible,.copy:focus-visible{box-shadow:inset 1px 1px 1.5px #ffffff14,0 0 0 4px #C2E3002a,0 0 18px #C2E30033}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:none;min-height:40px;padding:0 14px;border-radius:999px;background:linear-gradient(160deg,#1b1b1b,#121212);color:var(--muted);font:inherit;font-size:13px;font-weight:600;box-shadow:inset 1px 1px 1px #ffffff12,inset -2px -3px 6px #0006;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.chip{flex:none;min-height:44px;padding:0 14px;border-radius:999px;background:linear-gradient(160deg,#1b1b1b,#121212);color:var(--muted);font:inherit;font-size:13px;font-weight:600;box-shadow:inset 1px 1px 1px #ffffff12,inset -2px -3px 6px #0006;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
 .chip small{font-size:11px;opacity:.8}
 .chip.on{color:var(--text)}
 .chip.on small{color:var(--lime);opacity:1}
@@ -63,19 +62,14 @@ input:focus-visible,select:focus-visible,.btn:focus-visible,.chip:focus-visible,
 .card{padding:18px 16px 16px;display:flex;flex-direction:column;gap:14px;min-width:0}
 .top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
 .name{margin:0;font-size:18px;font-weight:650;letter-spacing:-.02em;overflow-wrap:anywhere;line-height:1.25}
-.repo{margin:5px 0 0;color:var(--muted);font-size:12px;overflow-wrap:anywhere}
 .when{color:var(--muted);font-size:12px;margin-top:6px}
 .icon{width:44px;height:44px;margin:-6px -6px 0 0;display:grid;place-items:center;background:none;color:var(--muted);cursor:pointer;border-radius:12px;flex:none;box-shadow:none}
 .icon.fav{color:var(--lime)}
 .icon.fav svg{fill:var(--lime);stroke:var(--lime)}
-.tags{display:flex;gap:8px;flex-wrap:wrap}
-.tag{font-size:11px;font-weight:600;color:var(--muted);border-radius:999px;padding:5px 10px;display:inline-flex;gap:5px;align-items:center;background:#141414;box-shadow:inset 1px 1px 1px #ffffff0c}
-.tag svg{width:11px;height:11px;color:var(--lime)}
 .links{display:flex;flex-direction:column;gap:8px;margin-top:auto}
 .lk{display:flex;gap:8px;min-width:0}
 .lk a,.copy{min-height:46px;border-radius:13px;background:linear-gradient(160deg,#1c1c1c,#131313);box-shadow:inset 1px 1px 1px #ffffff14,inset -2px -3px 6px #00000070,0 6px 12px #0005;color:var(--text);cursor:pointer}
 .lk a{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 14px;text-decoration:none;font-size:14px;font-weight:650}
-.lk a svg{color:var(--lime)}
 .copy{width:46px;flex:none;display:grid;place-items:center;color:var(--lime)}
 .lk a:active,.copy:active{background:var(--press)}
 .empty{text-align:center;color:var(--muted);padding:56px 10px;font-size:14px}
@@ -88,7 +82,7 @@ input:focus-visible,select:focus-visible,.btn:focus-visible,.chip:focus-visible,
   header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
   .bar{flex-direction:row;flex-wrap:wrap;align-items:stretch}
   .search{flex:1 1 240px}
-  .filters{width:auto;flex:0 0 auto;grid-template-columns:auto auto}
+  .filters{width:auto;flex:0 0 auto;grid-template-columns:auto}
   select{width:auto;min-width:150px}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 }
@@ -108,12 +102,11 @@ input:focus-visible,select:focus-visible,.btn:focus-visible,.chip:focus-visible,
         <span class="when" id="sync-when">—</span>
       </div>
     </div>
-    <button class="btn sync lift" id="sync" type="button"><i class="led" aria-hidden="true"></i><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5M3 21v-5h5"/></svg><span>Sincronizar agora</span></button>
+    <button class="btn sync lift" id="sync" type="button"><i class="led" aria-hidden="true"></i><span>Sincronizar agora</span></button>
   </header>
   <div class="bar">
-    <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Buscar por nome" aria-label="Buscar por nome" autocomplete="off" autocapitalize="off"></label>
+    <label class="search"><input id="q" type="search" placeholder="Buscar por nome" aria-label="Buscar por nome" autocomplete="off" autocapitalize="off"></label>
     <div class="filters">
-      <select id="vis" aria-label="Privacidade"><option value="">Privacidade</option><option value="private">Privados</option><option value="public">Públicos</option></select>
       <select id="ord" aria-label="Ordenar"><option value="recent">Recentes</option><option value="name">Nome A–Z</option><option value="created">Mais antigos</option></select>
     </div>
   </div>
@@ -128,39 +121,27 @@ const KEY="sb_publishable_9mJj4mF2-IJ5Y5WlSIkp7A_G9a9-f5e";
 const H={apikey:KEY,Authorization:"Bearer "+KEY};
 const I={
   star:'<svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>',
-  copy:'<svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg>',
-  lock:'<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
-  git:'<svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.2"/><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="9" r="2.2"/><path d="M6 8.2v7.6M18 11.2c0 3-6 2-12 5"/></svg>',
-  page:'<svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>',
-  tri:'<svg viewBox="0 0 24 24"><path d="M12 4 21 19H3z"/></svg>',
-  open:'<svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg>'
+  copy:'<svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg>'
 };
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmtDia=d=>d?new Intl.DateTimeFormat("pt-BR",{day:"2-digit",month:"2-digit",year:"numeric",timeZone:"America/Sao_Paulo"}).format(new Date(d)):"";
 const norm=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 const fmt=d=>d?new Intl.DateTimeFormat("pt-BR",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit",timeZone:"America/Sao_Paulo"}).format(new Date(d)):"—";
-function displayName(repo){
-  const particles=new Set(["da","de","do","das","dos","e","em","no","na","a","o"]);
-  const acr={crm:"CRM",iphone:"iPhone",chatgpt:"ChatGPT",pypi:"PyPI",gpts:"GPTs",html:"HTML",v2:"V2",v3:"V3"};
-  return String(repo||"").replace(/[-_]+/g," ").replace(/\s+/g," ").trim().split(" ").map((w,i)=>{
-    const l=w.toLowerCase();
-    if(acr[l])return acr[l];
-    if(i>0&&particles.has(l))return l;
-    return w?w[0].toUpperCase()+w.slice(1):w;
-  }).join(" ");
-}
-const FILTERS=[["all","Todos"],["github","Só GitHub"],["pages","GitHub Pages"],["vercel","Vercel"],["fav","Favoritos"]];
+const FILTERS=[["all","Todos"],["vercel","Vercel"],["pages","GitHub Pages"],["github","Só GitHub"],["fav","Favoritos"]];
 let items=[],favs=new Set(),filter="all",shown=60,syncAt=null;
 
 async function get(path){const r=await fetch(SB+"/rest/v1/"+path,{headers:H,cache:"no-store"});if(!r.ok)throw new Error(r.status);return r.json()}
 async function load(){
-  const [repos,vers,fav,log,tits]=await Promise.all([
+  const [repos,vers,fav,log,tits,apps]=await Promise.all([
     get("catalogo_repos_repositorios?select=*&limit=2000"),
     get("catalogo_repos_vercel?select=*&limit=2000"),
     get("catalogo_repos_favoritos?select=chave&limit=5000"),
     get("catalogo_repos_sync_log?select=*&finalizado_em=not.is.null&erro=is.null&order=id.desc&limit=1"),
-    get("catalogo_repos_titulos?select=chave,titulo,origem&limit=5000")
+    get("catalogo_repos_titulos?select=chave,titulo&limit=5000"),
+    get("catalogo_repos_apps?select=chave,app_url,app_tipo&limit=5000")
   ]);
+  const appBy=new Map(apps.map(a=>[a.chave,a.app_url]));
   favs=new Set(fav.map(f=>f.chave));
   syncAt=log[0]?.finalizado_em||null;
   const titles=new Map(tits.map(t=>[t.chave,t.titulo]));
@@ -170,12 +151,12 @@ async function load(){
   for(const r of repos){
     const vs=byRepo.get(Number(r.github_id))||[];vs.forEach(v=>used.add(v.project_id));
     const key="repo:"+r.github_id;
-    items.push({key,name:r.name,titulo:titles.get(key)||displayName(r.name),private:r.private,repo:r,vercel:vs,created:r.created_at,
+    items.push({key,name:r.name,titulo:titles.get(key)||r.name,app:appBy.get(key)||null,repo:r,vercel:vs,created:r.created_at,
       last:[r.pushed_at,...vs.map(v=>v.last_deploy_at)].filter(Boolean).sort().pop()||r.updated_at});
   }
   for(const v of vers){if(used.has(v.project_id))continue;
     const key="vercel:"+v.project_id;
-    items.push({key,name:v.name,titulo:titles.get(key)||displayName(v.name),private:null,repo:null,vercel:[v],created:v.created_at,last:v.last_deploy_at||v.updated_at})}
+    items.push({key,name:v.name,titulo:titles.get(key)||v.name,app:appBy.get(key)||null,repo:null,vercel:[v],created:v.created_at,last:v.last_deploy_at||v.updated_at})}
   render();
 }
 function matches(it){
@@ -189,42 +170,31 @@ function counts(){const keep=filter,c={};for(const [k] of FILTERS){filter=k;c[k]
 function render(){
   const c=counts();
   $("chips").innerHTML=FILTERS.map(([k,l])=>`<button class="chip${filter===k?" on":""}" data-f="${k}" type="button" role="tab">${l}<small>${c[k]}</small></button>`).join("");
-  const q=norm($("q").value.trim()),vis=$("vis").value,ord=$("ord").value;
+  const q=norm($("q").value.trim()),ord=$("ord").value;
   let list=items.filter(matches).filter(it=>{
     if(!q)return true;
     const hay=[it.titulo,it.name,it.repo&&it.repo.full_name,it.repo&&it.repo.name,...it.vercel.map(v=>v.name)].filter(Boolean).join(" ");
     return norm(hay).includes(q);
   });
-  if(vis==="private")list=list.filter(i=>i.private===true);
-  if(vis==="public")list=list.filter(i=>i.private===false||i.private===null);
   list.sort(ord==="name"?(a,b)=>a.titulo.localeCompare(b.titulo,"pt-BR"):ord==="created"?(a,b)=>String(a.created).localeCompare(String(b.created)):(a,b)=>String(b.last).localeCompare(String(a.last)));
   $("n-total").textContent=items.length+" itens";
   $("sync-when").textContent=fmt(syncAt);
   const slice=list.slice(0,shown);
-  $("grid").innerHTML=slice.length?slice.map(card).join(""):'<div class="empty">Nada encontrado.</div>';
+  $("grid").innerHTML=slice.length?slice.map(card).join(""):'<div class="empty">'+(filter==="fav"&&!q?"Nenhum favorito marcado.":"Nada encontrado.")+'</div>';
   $("more").hidden=list.length<=shown;
 }
-function lk(label,url){
+function lk(label,url,primary){
   if(!url)return"";
-  return `<div class="lk"><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${I.open}<span>${esc(label)}</span></a><button class="copy" type="button" data-copy="${esc(url)}" data-type="${esc(label)}" title="Copiar link de ${esc(label)}" aria-label="Copiar link de ${esc(label)}">${I.copy}</button></div>`;
+  return `<div class="lk"><a href="${esc(url)}" target="_blank" rel="noopener noreferrer"><span>${esc(label)}</span></a><button class="copy" type="button" data-copy="${esc(url)}" data-type="${esc(label)}" title="Copiar link de ${esc(label)}" aria-label="Copiar link de ${esc(label)}">${I.copy}</button></div>`;
 }
 function card(it){
-  const r=it.repo,tags=[];
-  if(r)tags.push(`<span class="tag">${I.git}GitHub</span>`);
-  if(r&&r.has_pages)tags.push(`<span class="tag">${I.page}Pages</span>`);
-  if(it.vercel.length)tags.push(`<span class="tag">${I.tri}Vercel</span>`);
-  if(it.private===true)tags.push(`<span class="tag">${I.lock}Privado</span>`);
-  if(it.private===false)tags.push(`<span class="tag">Público</span>`);
-  const links=[];
-  if(r)links.push(lk("Repositório",r.html_url));
-  if(r&&r.has_pages)links.push(lk("Pages",r.pages_url));
-  for(const v of it.vercel){
-    if(v.custom_url)links.push(lk("App",v.custom_url));
-    if(v.production_url)links.push(lk("Vercel",v.production_url));
-  }
+  const r=it.repo,links=[];
+  let app=it.app;
+  if(app)links.push(lk("App",app));
+  else if(!r&&it.vercel[0]&&it.vercel[0].dashboard_url)links.push(lk("Vercel",it.vercel[0].dashboard_url));
+  if(r&&r.html_url&&r.html_url!==app)links.push(lk("Repositório",r.html_url));
   const fav=favs.has(it.key);
-  const slug=r?r.name:(it.vercel[0]&&it.vercel[0].name)||it.name;
-  return `<article class="card lift"><div class="top"><div><h2 class="name">${esc(it.titulo)}</h2><p class="repo">${esc(slug)}</p><div class="when">Última alteração · ${fmt(it.last)}</div></div><button class="icon${fav?" fav":""}" type="button" data-fav="${esc(it.key)}" aria-pressed="${fav}" aria-label="${fav?"Remover dos favoritos":"Favoritar"}">${I.star}</button></div><div class="tags">${tags.join("")}</div><div class="links">${links.join("")}</div></article>`;
+  return `<article class="card lift"><div class="top"><div><h2 class="name">${esc(it.titulo)}</h2><div class="when">${fmtDia(it.last)}</div></div><button class="icon${fav?" fav":""}" type="button" data-fav="${esc(it.key)}" aria-pressed="${fav}" aria-label="${fav?"Remover dos favoritos":"Favoritar"}">${I.star}</button></div><div class="links">${links.join("")}</div></article>`;
 }
 function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),2400)}
 async function copyUrl(url,type){
@@ -265,7 +235,6 @@ document.addEventListener("click",e=>{
   const s=e.target.closest("[data-fav]");if(s){toggleFav(s.dataset.fav)}
 });
 $("q").addEventListener("input",()=>{shown=60;render()});
-$("vis").addEventListener("change",()=>{shown=60;render()});
 $("ord").addEventListener("change",()=>{shown=60;render()});
 $("moreBtn").addEventListener("click",()=>{shown+=60;render()});
 $("sync").addEventListener("click",sync);

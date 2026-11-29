@@ -1,4 +1,5 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
+import { tituloPt } from "./titulo.ts";
 import { createClient } from "npm:@supabase/supabase-js@2.117.1";
 
 const cors = {
@@ -119,20 +120,6 @@ function betterUrl(current: string | null, candidate: string | null) {
   return current;
 }
 
-function displayName(repo: string) {
-  const particles = new Set(["da", "de", "do", "das", "dos", "e", "em", "no", "na", "a", "o"]);
-  const acr: Record<string, string> = { crm: "CRM", iphone: "iPhone", chatgpt: "ChatGPT", pypi: "PyPI", gpts: "GPTs", html: "HTML", v2: "V2", v3: "V3" };
-  const words = repo.replace(/[-_]+/g, " ").replace(/\s+/g, " ").trim().split(" ");
-  return words
-    .map((w, i) => {
-      const l = w.toLowerCase();
-      if (acr[l]) return acr[l];
-      if (i > 0 && particles.has(l)) return l;
-      return w ? w[0].toUpperCase() + w.slice(1) : w;
-    })
-    .join(" ");
-}
-
 async function vercelFromGithub(token: string, fullName: string) {
   const info: { production: string | null; deployedAt: string | null } = { production: null, deployedAt: null };
   try {
@@ -232,26 +219,20 @@ Deno.serve(async (req) => {
     const toDrop = (stale ?? []).map((s: Any) => s.github_id).filter((id: number) => !ids.has(id));
     if (toDrop.length) await sb.from("catalogo_repos_repositorios").delete().in("github_id", toDrop);
 
-    // Títulos novos (não sobrescreve título antigo)
-    const { data: existingTitulos } = await sb.from("catalogo_repos_titulos").select("chave");
-    const have = new Set((existingTitulos ?? []).map((t: Any) => t.chave));
-    const missing = rows.filter((r) => !have.has("repo:" + r.github_id)).map((r) => ({
-      chave: "repo:" + r.github_id,
-      titulo: displayName(r.name),
-      origem: "formatado",
-    }));
-    if (missing.length) await sb.from("catalogo_repos_titulos").upsert(missing, { onConflict: "chave", ignoreDuplicates: true });
-
     // Vercel via GitHub (deployments + status + homepage). Não apaga projetos só do Vercel.
     const desc = await descodificadoMap(ghToken);
     const { data: existingV } = await sb.from("catalogo_repos_vercel").select("*");
     const byRepo = new Map<number, Any>();
+    const ghByRepo = new Map<number, Any>();
+    const orphans: Any[] = [];
     for (const v of existingV ?? []) {
-      if (v.repo_github_id != null) byRepo.set(Number(v.repo_github_id), v);
+      const isGh = String(v.project_id).startsWith("gh:");
+      if (v.repo_github_id != null && ids.has(Number(v.repo_github_id))) (isGh ? ghByRepo : byRepo).set(Number(v.repo_github_id), v);
+      else if (!isGh) orphans.push(v);
     }
-
     const ghInfo = await mapPool(repos, 12, (r) => vercelFromGithub(ghToken, r.full_name));
     const upserts: Any[] = [];
+    const adopted = new Set<string>();
     const syncedAt = new Date().toISOString();
     for (let i = 0; i < repos.length; i++) {
       const r = repos[i];
@@ -260,15 +241,25 @@ Deno.serve(async (req) => {
       let production = info.production;
       let custom: string | null = null;
       if (isPublicApp(home)) {
-        const h = hostOf(home);
-        if (h.endsWith("descodificado.com.br")) custom = home;
-        else production = betterUrl(production, home);
+        if (hostOf(home).endsWith("descodificado.com.br")) custom = home;
+        else production = home;
       }
       const prodHost = hostOf(production);
       if (!custom && prodHost && desc.has(prodHost)) custom = `https://descodificado.com.br/${desc.get(prodHost)}/`;
-      if (!custom && home && hostOf(home) && desc.has(hostOf(home))) custom = `https://descodificado.com.br/${desc.get(hostOf(home))}/`;
+      let cur = byRepo.get(r.id);
+      if (!cur && prodHost) {
+        // mesmo app já listado só como projeto Vercel: adota em vez de duplicar
+        const twin = orphans.find((v) =>
+          v.repo_github_id == null && !adopted.has(v.project_id) &&
+          (hostOf(v.production_url) === prodHost || (v.domains ?? []).map((d: string) => String(d).toLowerCase()).includes(prodHost))
+        );
+        if (twin) {
+          cur = twin;
+          adopted.add(twin.project_id);
+        }
+      }
+      if (!cur) cur = ghByRepo.get(r.id);
       const hasSignal = production || custom || info.deployedAt;
-      const cur = byRepo.get(r.id);
       if (!hasSignal && !cur) continue;
       const domains: string[] = [];
       for (const u of [production, custom, home]) {
@@ -282,9 +273,9 @@ Deno.serve(async (req) => {
         dashboard_url: cur?.dashboard_url ?? `https://vercel.com/adriele-almeida/${r.name}`,
         repo_github_id: r.id,
         repo_full_name: r.full_name,
-        production_url: betterUrl(cur?.production_url ?? null, production) ?? cur?.production_url ?? production,
+        production_url: (isPublicApp(home) && !hostOf(home).endsWith("descodificado.com.br") ? home : null) ?? cur?.production_url ?? production,
         custom_url: custom ?? cur?.custom_url ?? null,
-        domains: domains.length ? domains : (cur?.domains ?? []),
+        domains: [...new Set([...domains, ...((cur?.domains ?? []) as string[])])],
         last_deploy_at: lastDeploy,
         created_at: cur?.created_at ?? r.created_at,
         updated_at: r.pushed_at ?? cur?.updated_at ?? null,
@@ -296,6 +287,84 @@ Deno.serve(async (req) => {
       const { error } = await sb.from("catalogo_repos_vercel").upsert(upserts.slice(i, i + 100), { onConflict: "project_id" });
       if (error) throw new Error(`gravar vercel: ${error.message}`);
     }
+    // remove linhas gh:* duplicadas (repo já tem linha adotada ou foi removido)
+    const keepIds = new Set(upserts.map((u) => u.project_id));
+    const { data: allV } = await sb.from("catalogo_repos_vercel").select("project_id,repo_github_id");
+    const dupGh = (allV ?? []).filter((v: Any) => String(v.project_id).startsWith("gh:") && !keepIds.has(v.project_id)).map((v: Any) => v.project_id);
+    if (dupGh.length) await sb.from("catalogo_repos_vercel").delete().in("project_id", dupGh);
+
+    // Link principal do app, já verificado: domínio > Vercel > Pages
+    const { data: vAll } = await sb.from("catalogo_repos_vercel").select("*");
+    const vByRepo = new Map<number, Any[]>();
+    const vOnly: Any[] = [];
+    for (const v of vAll ?? []) {
+      if (v.repo_github_id != null && ids.has(Number(v.repo_github_id))) {
+        const k = Number(v.repo_github_id);
+        vByRepo.set(k, [...(vByRepo.get(k) ?? []), v]);
+      } else vOnly.push(v);
+    }
+    const dedupe = (a: (string | null | undefined)[]) => [...new Set(a.filter(Boolean) as string[])];
+    const targets: { chave: string; cands: { url: string; tipo: string }[] }[] = [];
+    for (const r of repos) {
+      const vs = vByRepo.get(r.id) ?? [];
+      const home = absUrl(r.homepage);
+      const tiers = [
+        ...dedupe(vs.map((v) => v.custom_url)).map((url) => ({ url, tipo: "dominio" })),
+        ...dedupe([isPublicApp(home) && !hostOf(home).endsWith("descodificado.com.br") ? home : null, ...vs.map((v) => v.production_url)]).map((url) => ({ url, tipo: "vercel" })),
+        ...(r.has_pages ? [{ url: pagesUrl(r.full_name, true)!, tipo: "pages" }] : []),
+      ];
+      targets.push({ chave: "repo:" + r.id, cands: tiers });
+    }
+    for (const v of vOnly) {
+      targets.push({
+        chave: "vercel:" + v.project_id,
+        cands: [
+          ...dedupe([v.custom_url]).map((url) => ({ url, tipo: "dominio" })),
+          ...dedupe([v.production_url]).map((url) => ({ url, tipo: "vercel" })),
+        ],
+      });
+    }
+    const probe = async (url: string) => {
+      const ctl = new AbortController();
+      const t = setTimeout(() => ctl.abort(), 8000);
+      try {
+        const r = await fetch(url, { method: "GET", redirect: "follow", signal: ctl.signal, headers: { "User-Agent": "Mozilla/5.0 catalogo-repos-sync" } });
+        r.body?.cancel();
+        return r.status;
+      } catch {
+        return 0;
+      } finally {
+        clearTimeout(t);
+      }
+    };
+    const cache = new Map<string, Promise<number>>();
+    const status = (u: string) => cache.get(u) ?? (cache.set(u, probe(u)), cache.get(u)!);
+    const appRows = await mapPool(targets, 16, async (t) => {
+      let best: { url: string; tipo: string; st: number } | null = null;
+      for (const c of t.cands) {
+        const st = await status(c.url);
+        if (st >= 200 && st < 400) { best = { ...c, st }; break; }
+        if (!best && (st === 401 || st === 403)) best = { ...c, st };
+      }
+      return { chave: t.chave, app_url: best?.url ?? null, app_tipo: best?.tipo ?? null, http_status: best?.st ?? null, checado_em: new Date().toISOString() };
+    });
+    for (let i = 0; i < appRows.length; i += 100) {
+      const { error } = await sb.from("catalogo_repos_apps").upsert(appRows.slice(i, i + 100), { onConflict: "chave" });
+      if (error) throw new Error(`gravar apps: ${error.message}`);
+    }
+    // Títulos: sempre o nome do repositório (ou do projeto Vercel, sem repo) em português correto.
+    const titulos = [
+      ...repos.map((r) => ({ chave: "repo:" + r.id, titulo: tituloPt(r.name), origem: "formatado", updated_at: new Date().toISOString() })),
+      ...vOnly.map((v) => ({ chave: "vercel:" + v.project_id, titulo: tituloPt(v.name), origem: "formatado", updated_at: new Date().toISOString() })),
+    ];
+    for (let i = 0; i < titulos.length; i += 100) {
+      const { error } = await sb.from("catalogo_repos_titulos").upsert(titulos.slice(i, i + 100), { onConflict: "chave" });
+      if (error) throw new Error(`gravar titulos: ${error.message}`);
+    }
+    const liveKeys = new Set(targets.map((t) => t.chave));
+    const { data: oldApps } = await sb.from("catalogo_repos_apps").select("chave");
+    const dropApps = (oldApps ?? []).map((a: Any) => a.chave).filter((k: string) => !liveKeys.has(k));
+    if (dropApps.length) await sb.from("catalogo_repos_apps").delete().in("chave", dropApps);
 
     const { count: vercelCount } = await sb.from("catalogo_repos_vercel").select("project_id", { count: "exact", head: true });
     const summary = {
